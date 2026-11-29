@@ -46,3 +46,9 @@ jobs:
       - run: npm test
 
       - run: npm run build
+
+      - name: Check chart types with ApexCharts 8
+        if: matrix.react == '19.3.0'
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund apexcharts@8.6.0
+          npm exec --yes --package=typescript@7.0.2 -- tsc -p test/types/tsconfig.json
