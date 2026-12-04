@@ -47,8 +47,22 @@ jobs:
 
       - run: npm run build
 
-      - name: Check chart types with ApexCharts 8
-        if: matrix.react == '19.3.0'
-        run: |
-          npm install --no-save --package-lock=false --no-audit --no-fund apexcharts@8.6.0
-          npm exec --yes --package=typescript@7.0.2 -- tsc -p test/types/tsconfig.json
+  # The chart type check doesn't depend on React, so it runs once against the
+  # lockfile instead of on a matrix leg.
+  types:
+    runs-on: ubuntu-latest
+    name: Types (ApexCharts 8)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - run: npm ci
+
+      # Keeps the lockfile, so only apexcharts and its own dependencies change.
+      - run: npm install --no-save --no-audit --no-fund apexcharts@8.6.0
+
+      - run: npm exec --yes --package=typescript@7.0.2 -- tsc -p test/types/tsconfig.json
