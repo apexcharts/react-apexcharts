@@ -6,23 +6,7 @@ import React from "react";
  */
 declare module "react-apexcharts" {
   export interface Props {
-    type?:
-      | "line"
-      | "area"
-      | "bar"
-      | "pie"
-      | "donut"
-      | "radialBar"
-      | "scatter"
-      | "bubble"
-      | "heatmap"
-      | "candlestick"
-      | "boxPlot"
-      | "radar"
-      | "polarArea"
-      | "rangeBar"
-      | "rangeArea"
-      | "treemap";
+    type?: NonNullable<ApexOptions["chart"]>["type"];
     series?: ApexOptions["series"];
     width?: string | number;
     height?: string | number;
