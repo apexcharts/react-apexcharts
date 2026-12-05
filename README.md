@@ -238,6 +238,36 @@ import Hydrate from 'react-apexcharts/core/hydrate' // Client hydration
 
 > **Note for Vite users:** Add `resolve: { dedupe: ['apexcharts'] }` to your `vite.config.js` to prevent Vite from loading two separate ApexCharts instances when mixing imports.
 
+### Chart types that need their own import
+
+From ApexCharts 8.0, these chart types are not in its default bundle, so `react-apexcharts` can't draw them until you import them:
+
+| `type` | Import |
+| --- | --- |
+| `sunburst` | `import 'apexcharts/sunburst'` |
+| `icicle` | `import 'apexcharts/icicle'` |
+| `violin` | `import 'apexcharts/violin'` |
+| `raincloud` | `import 'apexcharts/raincloud'` |
+| `unit`, `waffle` | `import 'apexcharts/unit'` |
+| `waterfall` | `import 'apexcharts/features/waterfall'` |
+| `dumbbell` | `import 'apexcharts/features/dumbbell'` |
+| `streamgraph` | `import 'apexcharts/features/streamgraph'` |
+
+Import the type once, before the first chart that uses it renders:
+
+```jsx
+import Chart from 'react-apexcharts'
+import 'apexcharts/sunburst'
+
+export default function Sunburst({ series, options }) {
+  return <Chart type="sunburst" series={series} options={options} />
+}
+```
+
+Without the import, ApexCharts throws `chart type "sunburst" is not registered`, and `react-apexcharts/server` renders its error fallback instead of the chart. TypeScript won't flag it, because the `type` prop accepts every type your ApexCharts version declares.
+
+With server rendering and hydration, add the import in both places: the server component that renders the chart and the client component that renders `Hydrate`. With `react-apexcharts/core`, every chart type needs an import, these included.
+
 ### Using with Ignite UI
 
 From ApexCharts 8.8.0, charts can follow the Ignite UI theme on the page: its palette, text, gridlines, tooltips, font and light or dark variant. Import the add-on once, anywhere in your app, before the first chart renders. It is free and needs no license key.
@@ -288,7 +318,7 @@ With `chart.injectStyleSheet: false` in the light DOM (for example under a stric
 | Prop        | Type           | Description  |
 | ------------- |-------------| -----|
 | **series** | `Array` | The series is a set of data. To know more about the format of the data, checkout [Series docs](https://apexcharts.com/docs/series/) on the website. |
-| **type** | `String`  | `line`, `area`, `bar`, `pie`, `donut`, `scatter`, `bubble`, `heatmap`, `radialBar` |
+| **type** | `String`  | Any chart type your ApexCharts version supports, such as `line`, `area`, `bar`, `pie`, `donut` or `heatmap`. Some types need their own import, see [Chart types that need their own import](#chart-types-that-need-their-own-import) |
 | **width** | `Number or String`  | Possible values for width can be `100%`, `400px` or `400` (by default is `100%`) |
 | **height** | `Number or String` | Possible values for height can be `100%`, `300px` or `300` (by default is `auto`) |
 | **options** | `Object` | The configuration object, see options on [API (Reference)](https://apexcharts.com/docs/options/chart/type/) |
