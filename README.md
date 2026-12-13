@@ -1,4 +1,4 @@
-<p align="center"><img src="https://apexcharts.com/media/react-apexcharts.png"></p>
+<p align="center"><img alt="React-ApexCharts" src="https://apexcharts.com/media/react-apexcharts.png"></p>
 
 <p align="center">
   <a href="https://travis-ci.com/apexcharts/react-apexcharts"><img src="https://api.travis-ci.com/apexcharts/react-apexcharts.svg?branch=master" alt="build" /></a>
@@ -6,12 +6,12 @@
 </p>
 
 <p align="center">
-  <a href="https://twitter.com/intent/tweet?text=React-ApexCharts%20A%20React.js%20Chart%20library%20built%20on%20ApexCharts.js&url=https://www.apexcharts.com&hashtags=javascript,charts,react.js,react,apexcharts"><img src="https://img.shields.io/twitter/url/http/shields.io.svg?style=social"> </a>
+  <a href="https://twitter.com/intent/tweet?text=React-ApexCharts%20A%20React.js%20Chart%20library%20built%20on%20ApexCharts.js&url=https://www.apexcharts.com&hashtags=javascript,charts,react.js,react,apexcharts"><img alt="Share React-ApexCharts on Twitter" src="https://img.shields.io/twitter/url/http/shields.io.svg?style=social"> </a>
 </p>
 
 <p align="center">React.js wrapper for <a href="https://github.com/apexcharts/apexcharts.js">ApexCharts</a> to build interactive visualizations in react.</p>
 
-<p align="center"><a href="https://apexcharts.com/react-chart-demos/"><img src="https://apexcharts.com/media/apexcharts-banner.png"></a></p>
+<p align="center"><a href="https://apexcharts.com/react-chart-demos/"><img alt="Explore React chart demos" src="https://apexcharts.com/media/apexcharts-banner.png"></a></p>
 
 
 ## Download and Installation
@@ -60,11 +60,11 @@ class App extends Component {
 ```
 
 This will render the following chart
-<p align="center"><a href="https://apexcharts.com/javascript-chart-demos/column-charts/"><img src="https://apexcharts.com/media/first-bar-chart.svg"></a></p>
+<p align="center"><a href="https://apexcharts.com/javascript-chart-demos/column-charts/"><img alt="View column chart examples" src="https://apexcharts.com/media/first-bar-chart.svg"></a></p>
 
 ### How do I update the chart?
 Simple! Just change the `series` or any `option` and it will automatically re-render the chart.
-<p align="center"><a href="https://codesandbox.io/s/mzzq3yqjqj"><img src="https://apexcharts.com/media/react-chart-updation.gif"></a></p>
+<p align="center"><a href="https://codesandbox.io/s/mzzq3yqjqj"><img alt="Try updating chart data in CodeSandbox" src="https://apexcharts.com/media/react-chart-updation.gif"></a></p>
 
 View this example on <a href="https://codesandbox.io/s/mzzq3yqjqj">codesandbox</a>
 
